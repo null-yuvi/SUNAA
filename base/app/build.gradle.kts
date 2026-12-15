@@ -226,7 +226,7 @@ dependencies {
     // Native UI (ported from Spotui, GPL-3.0)
     implementation("androidx.navigation:navigation-compose:2.9.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.0")
-    implementation("com.github.bumptech.glide:compose:1.0.0-beta10")
+    implementation("com.github.bumptech.glide:compose:1.0.0-beta11")
     // Used directly (Glide, GlideUrl, the disk cache...): beta10 only brings it at runtime.
     implementation("com.github.bumptech.glide:glide:5.0.9")
     implementation("androidx.palette:palette-ktx:1.0.0")
