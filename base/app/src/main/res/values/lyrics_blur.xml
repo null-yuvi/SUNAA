@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_lyrics_blur_title">Blur inactive lyrics</string>
+    <string name="settings_lyrics_blur_detail">Blur inactive lines and their translations in Immersive.</string>
+    <!-- ArchiveTune Display group (LyricsSettings.kt at 2973fbb) -->
+    <string name="settings_lyrics_click_title">Tap a line to play from it</string>
+    <string name="settings_lyrics_click_detail">Tap any lyrics line to jump to that part of the song.</string>
+    <string name="settings_lyrics_auto_scroll_title">Auto-scroll lyrics</string>
+    <string name="settings_lyrics_auto_scroll_detail">The lyrics follow the song as it plays.</string>
+    <string name="settings_lyrics_text_size_title">Lyrics text size</string>
+    <string name="settings_lyrics_line_spacing_title">Lyrics line spacing</string>
+    <string name="settings_lyrics_background_title">Lyrics background</string>
+    <string name="settings_lyrics_background_default">Default</string>
+    <string name="settings_lyrics_background_theme">Follow theme</string>
+    <string name="settings_lyrics_background_coloring">Coloring</string>
+    <!-- ArchiveTune lyrics modes (LyricsMode V2/ENHANCED at 2973fbb) -->
+    <string name="lyrics_mode">Lyrics mode</string>
+    <string name="lyrics_mode_v2">V2 Legacy</string>
+    <string name="lyrics_mode_enhanced">Enhanced</string>
+    <string name="lyrics_animation_style">Lyrics animation style</string>
+    <string name="lyrics_animation_style_v2_only">Available only in V2 lyrics mode</string>
+    <string name="lyrics_v2_animation_tuning">Animation Tuning</string>
+    <string name="lyrics_v2_line_bounce">Line Bounce Effect</string>
+    <string name="lyrics_v2_line_bounce_detail">Enable bounce animation for line-synced (LRC) lyrics</string>
+    <string name="lyrics_v2_bounce_amplitude">Bounce Amplitude</string>
+    <string name="lyrics_v2_bounce_detail">Adjust the bounce effect when a word is sung (%1$d%%)</string>
+    <string name="lyrics_v2_glow_intensity">Glow Intensity</string>
+    <string name="lyrics_v2_glow_detail">Adjust the glow brightness of the sung word (%1$d%%)</string>
+    <string name="lyrics_v2_fill_smoothness">Fill Transition Smoothness</string>
+    <string name="lyrics_v2_fill_detail">Adjust the gradient edge width of the liquid fill effect (%1$d dp)</string>
+    <string name="lyrics_mode_v2_detail">The customizable legacy lyrics: bounce, glow and fill you can tune</string>
+    <string name="lyrics_mode_enhanced_detail">The fluid lyrics: smooth spring scroll centred on the sung line</string>
+    <!-- ArchiveTune sync offset group (LyricsSettings.kt at 2973fbb): GLOBAL one shift for
+         every song, PER_SONG one shift per song; the value moves the words, not the song. -->
+    <string name="settings_section_sync">Sync</string>
+    <string name="settings_lyrics_sync_offset_mode">Lyrics sync offset</string>
+    <string name="settings_lyrics_sync_offset_global">Global</string>
+    <string name="settings_lyrics_sync_offset_per_song">Per song</string>
+    <string name="settings_lyrics_sync_offset_global_only">The global shift works only when the mode above is Global</string>
+    <string name="settings_lyrics_sync_offset_dialog_title">Global sync offset</string>
+    <string name="settings_lyrics_sync_offset_applies">A positive shift shows each line earlier; a negative one shows it later</string>
+    <!-- ArchiveTune Romanization group (LyricsSettings.kt at 2973fbb): which languages get a romanization. -->
+    <string name="settings_section_romanization">Romanization</string>
+    <string name="settings_lyrics_romanize_japanese">Japanese</string>
+    <string name="settings_lyrics_romanize_korean">Korean</string>
+    <string name="settings_lyrics_romanize_chinese">Chinese</string>
+    <string name="settings_lyrics_romanize_hindi">Hindi</string>
+    <string name="settings_lyrics_romanize_other">Other languages</string>
+    <!-- ArchiveTune cache row (LyricsSettings.kt at 2973fbb): clear the kept lyrics. -->
+    <string name="settings_section_lyrics_cache">Cache</string>
+    <string name="settings_lyrics_clear_cache">Clear lyrics cache</string>
+    <string name="settings_lyrics_clear_cache_detail">Saved lyrics are read again from the sources</string>
+    <string name="settings_lyrics_clear_cache_confirm">Clear the lyrics the app has kept? They are read again from the sources when next shown</string>
+</resources>
+
