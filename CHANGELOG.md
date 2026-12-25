@@ -1,20 +1,32 @@
 # Changelog
 
-Release notes for SUNAA (based on SUNAA and the original Myspoti project). The app and release pages use the version sections below.
+Release notes for SUNAA (based on Revera and the original Myspoti project). The app and release pages use the version sections below.
 
 ## Unreleased
 
-- **SUNAA for Windows (desktop app)**: a full Windows 10/11 app built from the same repo (`:desktop` module, no copy), with Home, Search, Your Library (create/rename playlists, follow, like), Liked Songs, Recently played, My profile, album/playlist/artist/show/audiobook pages, synced lyrics with click-to-seek, and the player bar (shuffle, repeat, like, queue, devices, volume). Playback runs in the Spotify Web Player inside a Chrome/Edge window SUNAA opens; sign in once there. Installers (`SUNAA-3.0.0.msi` / `.exe`) are signed with SUNAA's own self-signed certificate. See `docs/desktop.md`. Android-only things (offline downloads, Android Auto, notifications, YouTube Music account, Canvas video) are not in the Windows app.
+- **Liquid Glass — subtle dark tint**: the white light is gone from the Liquid Glass. The glass body now has a light dark tint, the bright boost is removed, and the rim is faint instead of a bright white edge.
+- **Six ArchiveTune player styles**: Player styles (Settings > Appearance, Immersive look) now also lists Little (V5), Modern (V2), Expressive (V6), Material Extended (V9), Editorial (V10) and Kinetic (V11) next to Classic and Immersive. Each is a full player screen with its own layout, colours and motion, ported from ArchiveTune (GPL-3.0, credit kept). Swipe the artwork left or right to change song in every one of them. Tap the artist name in any of them to open the artist profile page. Opening lyrics or the queue moves the artwork into a small cover at the top-left corner beside the panel header (same move as the Immersive player); tap it to close the panel. Their lyrics sheet keeps top and bottom controls (song, like, menu; queue, previous, play/pause, next, lyrics/close). Modern and Expressive no longer show a share button. All player control buttons except in Classic and Immersive use the Kinetic press shape morph: the corners morph to a rounded square on press.
+- **Slider styles**: the SpatialFlow seek bar style is back in Slider style; Wavy and Circular draw their wave (Circular adds the round handle) instead of a straight line. Every seek bar style now gives the same haptic detent as the Kinetic seek bar: one tick per 1/20th of the bar while you drag.
+- **Haptics — SpatialFlow parity**: the Haptics page now matches SpatialFlow's with three sections — Hardware & Live Test (actuator/pipeline capabilities, Live Haptic Test Bench: Kick, Beat Groove, Detent), Music Haptics (switch, strength, Audio Frequency Focus: Full Mix / Beats Only / Sub-Bass, Kick Punch Boost) and Touch & Power (UI Touch Feedback with granular Play/Pause, Slider & Seeking Detents, Heart/Favorite and Queue Reordering switches, Pause in Background, Battery Saver Integration). Music haptics now run SpatialFlow's engine (PlayerHapticManager) on the playing PCM: beat/kick detection, continuous bass haptics and OEM-tuned amplitudes. Slider detents and taps use the same gated engine. On Android 12+ with a linear motor, button taps, slider ticks and the test bench use the system tick, click and thud primitives (the modern crisp tick) instead of a plain one-shot buzz; other devices fall back to the one-shot pulse. The old buzz stays only on the lyrics and queue buttons of the Immersive player. Slider, button and touch feedback each have their own strength slider and type selector (Auto, Tick, Low tick, Click, Thud, Spin, Quick rise, Quick fall) in both Haptics settings pages, so the linear motor primitive can be chosen per category.
+- **Downloads keep everything**: a downloaded song now also saves its Canvas clip and its lyrics beside the audio (cover, metadata and tags were already saved). All of it is fetched and stored as part of the download, before the song is marked downloaded. A downloaded song plays its Canvas from the phone without a connection, search or provider lookup, and the Canvas stays on even with the data saver on. The "Download lyrics with songs" switch is gone because lyrics are always saved with the download. Removing a song (or all downloads) deletes its Canvas and lyrics too.
+- **SUNAA for Windows — Canvas and fullscreen focus mode**: the desktop player now plays the song's looping Spotify Canvas clip (muted, looked up with the shared Canvas providers and cached in `%LOCALAPPDATA%\SUNAA\canvas`; JavaFX Media decodes the mp4). A new fullscreen toggle in the player (or F11) puts the window in fullscreen and shows only the cover art or Canvas and the controls; Esc leaves it. Settings → Playback has a Canvas switch. See `docs/desktop.md`.
+- **SUNAA for Windows (desktop app) — working build**: the desktop module now compiles and packages. New in the window: fullscreen player with lyrics, queue and devices panels; player bar with seek, volume, shuffle, repeat and like; settings window with six wired tabs (Playback, Lyrics, Library & Search, Appearance, Window, About) and settings search; Friends Activity; What's New; folder browsing; category browse; equalizer screen (values saved, speed applied); dark/light look with eight accent colours; sleep timer. Placeholder screens and fake settings from the earlier desktop draft were removed. See `docs/desktop.md`.
+- **Audio Effects tab (Immersive)**: new fourth/fifth navbar area with a full **Audio Effects** page in SUNAA's palette: 3D Spatial Audio, 8D Audio (orbit speed + spatial ambience), Reverb (6 presets + intensity), 10-band Equalizer with presets and saved custom presets, Loudness Enhancer (0–12 dB), Balance (−50..+50), Playback Speed (0.5×–2.0×) with Pitch Match, info dialogs, sliders and animated visualizers. Audio runs in SUNAA's media3 processor chain through new 3D spatial, 8D, reverb, loudness and balance processors. SpatialFlow's spatial/8D DSP and Effects page layout are adapted under Apache-2.0 (see `THIRD_PARTY_NOTICES.md`). The offline FFmpeg 8D export/progress card is not included.
+- **Floating navbar**: four tabs in the pill (Home, Library, Effects, Settings) with Search kept as its own circle button; the same look, sizes and icons as before.
+- **Player backdrop — lower-half dark tint**: the portrait player backdrop now has a soft black scrim over the lower half, clear at the middle and 30% black at the bottom.
+- **Liquid Glass surfaces — lighter and softly frosted**: the navbar, Search circle, mini player, selection pill and sheets now use a light tint instead of the dark one, and a small blur (4dp on thin bars, 10dp on sheets) gives a subtle frosted look.
+- **Liquid Glass**: the active-tab selection is now liquid glass at rest too (no frosted-only resting state), with a light/bright tint instead of dark; thicker, more visible glass edges and stronger refraction on the navbar, selection pill, Search circle and mini player. The mini player is plain liquid glass with no artwork/theme tint.
+- **SUNAA for Windows (desktop app)**: a full Windows 10/11 app built from the same repo (`:desktop` module, no copy), with Home, Search, Your Library (create/rename playlists, follow, like), Liked Songs, Recently played, My profile, album/playlist/artist/show/audiobook pages, synced lyrics with click-to-seek, and the player bar (shuffle, repeat, like, queue, devices, volume). Playback runs in the Spotify Web Player inside a Chrome/Edge window SUNAA opens; sign in once there. Installers (`SUNAA-3.0.0.msi` / `.exe`) are signed with SUNAA's own self-signed certificate. See `docs/desktop.md`. Android-only things (offline downloads, Android Auto, notifications and widgets, YouTube Music account) are not in the Windows app.
 - **About → SUNAA for Windows**: a new chip in the Android About page opens a page with the Windows setup steps and direct GitHub release download links (`.msi` / `.exe`).
 - **Canvas providers**: Settings → Canvas now chooses the source — Spotify (Pathfinder GraphQL), Canvaz (`canvaz-cache` protobuf), BetterLyrics, or All (tries them in order). A missed Canvas lookup is no longer cached forever (trusted 60 s), and changing the provider clears cached misses.
 
-SUNAA 3.0.0 is the SUNAA rebrand of the SUNAA codebase: same playback, library, lyrics and downloads, new name, icon and package. Based on SUNAA (`caruno-git/SUNAA`), itself a GPL-3.0 fork of Orpheon / Myspoti; the GPL-3.0 license and credits are kept. See `THIRD_PARTY_NOTICES.md`.
+SUNAA 3.0.0 is the SUNAA rebrand of the Revera codebase: same playback, library, lyrics and downloads, new name, icon and package. Based on Revera (`caruno-git/Revera`), itself a GPL-3.0 fork of Orpheon / Myspoti; the GPL-3.0 license and credits are kept. The SUNAA name, icon and presentation come from SUNAA 2.x. See `THIRD_PARTY_NOTICES.md`.
 
-- **New name and package**: SUNAA 3.0.0, package `com.iamyuvraj0.vela`, signed with the SUNAA key. The old SUNAA package (`app.sunaa.dev`, Caruno key) stays installed as a separate app; it is not removed.
+- **New name and package**: SUNAA 3.0.0, package `com.iamyuvraj0.vela`, signed with the SUNAA key. The old SUNAA 2.x package (`app.sunaa.dev`, Caruno key) stays installed as a separate app; it is not removed.
 - **Icon and About**: SUNAA launcher icon, About name and share-card wordmark.
 - **Updates**: the app now checks [null-yuvi/SUNAA](https://github.com/null-yuvi/SUNAA) releases on GitHub (`SUNAA-<version>-ARMv8.apk` names, via `api.github.com`).
-- **Downloads**: visible files now go to `Download/SUNAA`; `Download/SUNAA` and `Download/Orpheon` files are still read.
-- **Credits kept**: Myspoti / Orpheon / SUNAA, BitChord, Spotui, InnerTune and the other projects in `THIRD_PARTY_NOTICES.md` stay credited under GPL-3.0.
+- **Downloads**: visible files now go to `Download/SUNAA`; `Download/Revera` and `Download/Orpheon` files are still read.
+- **Credits kept**: Myspoti / Orpheon / Revera, BitChord, Spotui, InnerTune and the other projects in `THIRD_PARTY_NOTICES.md` stay credited under GPL-3.0.
 
 ## 1.1.0-beta.3
 
@@ -40,7 +52,7 @@ Changes since beta 2, published on December 6, 2026 at 00:40 (Krasnoyarsk time).
 Changes since beta1, published on December 1, 2026 at 19:44 (Krasnoyarsk time).
 
 - **Spotify Resume after a lost session**: an empty Connect device list no longer counts as remote playback. With native playback enabled, Play returns to the native engine instead of timing out while resuming an empty Web Player session. Playback on a real remote device stays remote.
-- **Spotify playback recovery**: a failed native stream no longer claims it is still playing. When the Web Player acknowledges Next without moving, SUNAA retries the intended track once before reloading the player.
+- **Spotify playback recovery**: a failed native stream no longer claims it is still playing. When the Web Player acknowledges Next without moving, Revera retries the intended track once before reloading the player.
 - **YouTube Music pauses**: dismiss the inactivity confirmation and resume playback when it interrupts a listening session. A deliberate user pause stays paused.
 - **Queue and playlists**: keep the mixed queue when reconnecting after going offline, prevent the queue from disappearing during synchronization, and recover playlist pickers when their stored selection is unavailable.
 - **Search on Android 10–12L and TV**: use the compatible UTF-8 URL encoder for catalogue queries, preventing the missing-method crash caused by the Android 13-only overload.
@@ -88,7 +100,7 @@ Changes since beta1, published on December 1, 2026 at 19:44 (Krasnoyarsk time).
 - **Podcasts and audiobooks**: chapters, show navigation, progress and playback context now work consistently across Classic, Immersive and TV layouts.
 - **Liked Songs genres**: genre filters can be used while browsing and playing Liked Songs.
 - **Immersive lyrics**: fullscreen lyrics animate into and out of the player.
-- **Community**: updated every SUNAA Discord link to the current invite.
+- **Community**: updated every Revera Discord link to the current invite.
 - **Playback**: Music no longer pauses by itself when a mirrored Spotify song starts unheard in the Web Player and Android sends a pause to our media session.
 
 ## 1.0.9
@@ -99,7 +111,7 @@ Changes since beta1, published on December 1, 2026 at 19:44 (Krasnoyarsk time).
 
 ## 1.0.8
 
-- **Updates**: SUNAA now checks for updates on its own Forgejo and downloads APKs directly from the release server. Install this version over 1.0.7 to switch to the new source.
+- **Updates**: Revera now checks for updates on its own Forgejo and downloads APKs directly from the release server. Install this version over 1.0.7 to switch to the new source.
 
 ## 1.0.7
 
@@ -149,13 +161,13 @@ Changes since beta1, published on December 1, 2026 at 19:44 (Krasnoyarsk time).
 - **Android TV improvements**: added **Night Blackout** screen-off mode (wakes on any remote key), **Sleep Timer**, a **Settings** tab (Spotify Connect sync, Autoplay, Battery Saver, Sign Out), Search/Clear remote buttons, and enabled Spotify Connect Wi-Fi phone steering by default on TV.
 - **CDN & VPN reliability**: added a 4 s timeout on native Rust CDN fetches with instant fallback to Android `HttpEngine`/Cronet, shorter Rust connection pool timeouts, and host penalty reset when all CDNs fail (fixes long startup delays and VPN-switch skips).
 - **Playback & Connect fixes**: restored extension audio source priority (`spotifyFirst = false`), fixed Autoplay continuing when disabled, fixed tapping a track in a list while connected to a remote Spotify Connect device, prevented AutoMix stutter during rapid manual skipping, fixed ghost `NativeAudio` devices staying active across restarts, prevented false-positive `skip chain` pauses on rapid user skips, and unblocked extension title/artist matching when Spotify WebView is not ready for ISRC lookups.
-- **Packaging**: unified `app.sunaa.dev` as the default `applicationId` across all builds and aligned Android audio native libraries for 16 KB page sizes.
+- **Packaging**: unified `app.revera.dev` as the default `applicationId` across all builds and aligned Android audio native libraries for 16 KB page sizes.
 
 ## 1.0.6
 
-- **New SUNAA launcher icon**: vector **R** mark across all accent icon variants (`green`, `blue`, `orange`, `pink`, `purple`, monochrome, and Wear OS).
+- **New Revera launcher icon**: vector **R** mark across all accent icon variants (`green`, `blue`, `orange`, `pink`, `purple`, monochrome, and Wear OS).
 - **Word-by-word inline lyrics**: live swept word-by-word fill directly in the player's lyric strip above the track title (with line-by-line fallback).
-- **Spotify Connect PC control**: fixed `next`, `previous`, `pause`, `resume`, and `seek` when transferring playback from SUNAA to a PC or remote Connect device.
+- **Spotify Connect PC control**: fixed `next`, `previous`, `pause`, `resume`, and `seek` when transferring playback from Revera to a PC or remote Connect device.
 - **Mixed playlists**: local device files and Spotify tracks in the same playlist now stay in a unified queue and hand off cleanly between `LocalPlayer` and Spotify.
 - **Lyrics & BetterLyrics**: added **BetterLyrics** word-by-word provider, fixed Classic lyrics action bar wrapping on wide translations, and fixed empty/whitespace word lists hiding the active line.
 - **CDN failover & reliability**: penalized slow or failing Spotify CDN hosts so subsequent chunks/tracks stay on fast CDNs, added cold-start `library.contains` retry on `page ready`, online listen sync for downloaded Spotify tracks, `Music during calls` focus handling, and hardened badge signature verification.
