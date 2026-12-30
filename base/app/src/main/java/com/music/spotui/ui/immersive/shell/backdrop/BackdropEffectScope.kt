@@ -13,6 +13,7 @@
 package com.music.spotui.ui.immersive.shell.backdrop
 
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.RenderEffect
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -77,10 +78,14 @@ internal abstract class BackdropEffectScopeImpl : BackdropEffectScope, RuntimeSh
         return changed
     }
 
-    fun apply(effects: BackdropEffectScope.() -> Unit) {
+    fun apply(effects: BackdropEffectScope.() -> Unit): Boolean {
+        // Effects may derive native shader inputs from the surface geometry.
+        if (!size.isSpecified) return false
+
         padding = 0f
         renderEffect = null
         effects()
+        return true
     }
 
     fun reset() {
