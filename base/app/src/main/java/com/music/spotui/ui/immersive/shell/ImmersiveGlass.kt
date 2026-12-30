@@ -134,6 +134,9 @@ internal val LocalGlassExport = compositionLocalOf<LayerBackdrop?> { null }
  */
 private const val GLASS_RESOLUTION_SCALE = 0.33f
 
+// BitChord v1.12 LiquidGlass.kt uses this live blur radius in its normal glass mode.
+private const val ANDROID_12_GLASS_BLUR_DP = 8f
+
 /** Surfaces up to this size (dp, smaller side) are "thin" glass: bars, pills, buttons. */
 private const val THIN_DP = 56f
 
@@ -189,7 +192,12 @@ internal fun Modifier.immersiveLiquidGlass(
             val depth = ((minDp - THIN_DP) / (LARGE_DP - THIN_DP)).coerceIn(0f, 1f)
             // Vibrancy, and a touch darker so a bright cover behind never washes the text out.
             colorControls(brightness = -0.03f, saturation = 1.6f)
-            blur(mix(3.5f, 14f, depth) * density * k)
+            val blurDp = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                ANDROID_12_GLASS_BLUR_DP
+            } else {
+                mix(3.5f, 14f, depth)
+            }
+            blur(blurDp * density * k)
             if (bend) {
                 val bulge = 1f + PRESS_BULGE * (press?.invoke() ?: 0f)
                 val height = mix((minDp * 0.42f).coerceAtMost(22f), 30f, depth)

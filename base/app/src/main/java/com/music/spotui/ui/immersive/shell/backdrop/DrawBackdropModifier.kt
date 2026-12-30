@@ -345,7 +345,7 @@ private class DrawBackdropNode(
 
     override fun ContentDrawScope.draw() {
         if (effectScope.update(this, backdropScale)) {
-            updateEffects()
+            observeEffects()
         }
 
         onDrawBehind?.invoke(this)
@@ -405,7 +405,7 @@ private class DrawBackdropNode(
     private fun updateEffects() {
         if (!isRenderEffectSupported()) return
 
-        effectScope.apply(effects)
+        if (!effectScope.apply(effects)) return
         graphicsLayer?.renderEffect = effectScope.renderEffect
         padding = effectScope.padding
     }
@@ -413,8 +413,6 @@ private class DrawBackdropNode(
     override fun onAttach() {
         val graphicsContext = requireGraphicsContext()
         graphicsLayer = graphicsContext.createGraphicsLayer()
-
-        observeEffects()
     }
 
     override fun onDetach() {
